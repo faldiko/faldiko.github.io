@@ -1,11 +1,149 @@
 <!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Мой сайт</title>
-</head>
-<body>
-  <h1>Привет! Мой сайт работает.</h1>
-</body>
-</html>
+                <html lang="en">
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <title>Faldiko</title>
+                    <style>
+                        * {
+                            margin: 0;
+                            padding: 0;
+                            box-sizing: border-box;
+                        }
+
+                        body {
+                            min-height: 100vh;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            padding: 24px;
+                            background: #050505;
+                            color: #ffffff;
+                            font-family: -apple-system, BlinkMacSystemFont,
+                                         "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+                        }
+
+                        .container {
+                            width: 100%;
+                            max-width: 760px;
+                            text-align: center;
+                        }
+
+                        h1 {
+                            font-size: clamp(32px, 6vw, 64px);
+                            font-weight: 750;
+                            line-height: 1.1;
+                            letter-spacing: -2px;
+                            margin-bottom: 24px;
+                            background: linear-gradient(180deg, #ffffff, #a3a3a3);
+                            -webkit-background-clip: text;
+                            background-clip: text;
+                            color: transparent;
+                        }
+
+                        p {
+                            max-width: 520px;
+                            margin: 0 auto;
+                            color: #737373;
+                            font-size: clamp(15px, 2vw, 18px);
+                            line-height: 1.7;
+                        }
+
+                        .counter {
+                            display: flex;
+                            flex-direction: row;
+                            align-items: center;
+                            justify-content: center;
+                            gap: 7px;
+                            margin: 0 auto 22px;
+                            color: #666666;
+                            font-size: 11px;
+                            line-height: 1.4;
+                            letter-spacing: 1.2px;
+                            white-space: nowrap;
+                        }
+
+                        .counter-label {
+                            color: #666666;
+                            font-size: 10px;
+                            font-weight: 600;
+                            letter-spacing: 1.2px;
+                        }
+
+                        .counter strong {
+                            color: #a3a3a3;
+                            font-size: 11px;
+                            line-height: 1.4;
+                            font-weight: 600;
+                            font-variant-numeric: tabular-nums;
+                        }
+
+                        .line {
+                            width: 60px;
+                            height: 1px;
+                            margin: 40px auto;
+                            background: #333333;
+                        }
+
+                        .footer {
+                            color: #404040;
+                            font-size: 12px;
+                            letter-spacing: 2px;
+                            text-transform: uppercase;
+                        }
+
+                        @media (max-width: 480px) {
+                            body {
+                                padding: 20px;
+                            }
+
+                            h1 {
+                                letter-spacing: -1px;
+                            }
+
+                            .line {
+                                margin: 30px auto;
+                            }
+                        }
+                    </style>
+                </head>
+                <body>
+                    <main class="container">
+                        <h1>
+                            You're stupid if you entered this website and see this.
+                        </h1>
+
+                        <p>
+                            Congratulations. You managed to open a website
+                            that has absolutely no purpose.
+                            And yet, here you are.
+                        </p>
+
+                        <div class="counter">
+                            <span class="counter-label">TOTAL REQUESTS</span>
+                            <strong id="request-count">{{totalRequests:N0}}</strong>
+                        </div>
+
+                        <div class="line"></div>
+
+                        <div class="footer">
+                            FALDIKO &bull; NOTHING TO SEE HERE
+                        </div>
+                    </main>
+
+                    <script>
+                        (() => {
+                            const counter = document.getElementById("request-count");
+                            if (!counter || !("EventSource" in window)) return;
+
+                            const stream = new EventSource("/events");
+                            stream.onmessage = (event) => {
+                                const value = Number(event.data);
+                                if (Number.isFinite(value)) {
+                                    counter.textContent = new Intl.NumberFormat().format(value);
+                                }
+                            };
+                        })();
+                    </script>
+                </body>
+                </html>
