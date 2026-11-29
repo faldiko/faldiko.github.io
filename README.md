@@ -14,12 +14,12 @@
 
 ---
 
-Одностраничный сайт, у которого нет цели. Чёрный фон, градиентный заголовок
-и честное признание: «здесь нечего смотреть». Единственное, что можно сделать —
-перейти на профили автора в YouTube, Twitch и Telegram.
+A single-page website with no purpose. Black background, gradient headline,
+and an honest confession: "there's nothing to see here." The only thing you can do
+is visit the author's profiles on YouTube, Twitch, and Telegram.
 
-Чистый **HTML + CSS**, без зависимостей и сборки. Полностью адаптивно,
-с инлайн SVG-иконками и hover-акцентами в фирменных цветах платформ.
+Pure **HTML + CSS**, no dependencies or build step. Fully responsive,
+with inline SVG icons and hover accents in the platforms' brand colors.
 
 <div align="center">
 
