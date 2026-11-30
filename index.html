@@ -1,188 +1,68 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Faldiko</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
-            background: #050505;
-            color: #ffffff;
-            font-family: -apple-system, BlinkMacSystemFont,
-                         "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 760px;
-            text-align: center;
-        }
-
-        h1 {
-            font-size: clamp(32px, 6vw, 64px);
-            font-weight: 750;
-            line-height: 1.1;
-            letter-spacing: -2px;
-            margin-bottom: 24px;
-            background: linear-gradient(180deg, #ffffff, #a3a3a3);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        p {
-            max-width: 520px;
-            margin: 0 auto;
-            color: #737373;
-            font-size: clamp(15px, 2vw, 18px);
-            line-height: 1.7;
-        }
-
-        /* === Кнопки соцсетей === */
-        .socials {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            margin: 36px auto 0;
-        }
-
-        .social-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            padding: 11px 18px;
-            border: 1px solid #262626;
-            border-radius: 999px;
-            background: #0d0d0d;
-            color: #a3a3a3;
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: 0.4px;
-            text-decoration: none;
-            transition: color .2s ease, border-color .2s ease,
-                        background .2s ease, transform .2s ease;
-        }
-
-        .social-btn svg {
-            width: 16px;
-            height: 16px;
-            flex-shrink: 0;
-            fill: currentColor;
-            transition: fill .2s ease;
-        }
-
-        .social-btn:hover {
-            transform: translateY(-2px);
-            background: #141414;
-        }
-
-        .social-btn.youtube:hover {
-            color: #ff0000;
-            border-color: #3a0d0d;
-        }
-
-        .social-btn.twitch:hover {
-            color: #9146ff;
-            border-color: #2a1a4a;
-        }
-
-        .social-btn.telegram:hover {
-            color: #26a5e4;
-            border-color: #103a52;
-        }
-
-        .line {
-            width: 60px;
-            height: 1px;
-            margin: 40px auto;
-            background: #333333;
-        }
-
-        .footer {
-            color: #404040;
-            font-size: 12px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        @media (max-width: 480px) {
-            body {
-                padding: 20px;
-            }
-
-            h1 {
-                letter-spacing: -1px;
-            }
-
-            .socials {
-                gap: 8px;
-                margin-top: 28px;
-            }
-
-            .social-btn {
-                padding: 9px 14px;
-                font-size: 12px;
-            }
-
-            .line {
-                margin: 30px auto;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10110f">
+  <meta name="description" content="Faldiko — авторский профиль, проекты и ссылки.">
+  <title>Faldiko — автор и проекты</title>
+  <style>
+    :root{color-scheme:dark;--bg:#10110f;--panel:#171916;--text:#f4f3ec;--muted:#a3a69b;--line:#30332d;--lime:#c8f169;--orange:#ff875e;--max:1100px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 82% 5%,#292c1e 0,transparent 34%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}a{color:inherit}a:focus-visible{outline:2px solid var(--lime);outline-offset:4px}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-weight:850;font-size:17px;letter-spacing:.08em;text-decoration:none}.brand span{color:var(--lime)}nav{display:flex;gap:28px;color:var(--muted);font-size:14px}nav a{text-decoration:none}nav a:hover,.text-link:hover{color:var(--lime)}.hero{padding:105px 0 94px;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:50px}.eyebrow,.section-kicker{color:var(--lime);font:700 12px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;text-transform:uppercase;letter-spacing:.15em}.hero h1{font-size:clamp(54px,9vw,108px);line-height:.92;letter-spacing:-.075em;margin:20px 0 24px}.hero h1 em{font-style:normal;color:var(--lime)}.intro{max-width:570px;color:var(--muted);font-size:18px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:650;font-size:14px;transition:transform .18s,border-color .18s}.button:hover{transform:translateY(-2px);border-color:var(--lime)}.button.primary{background:var(--lime);color:#171a12;border-color:var(--lime)}.hero-card{position:relative;min-height:300px;padding:28px;border:1px solid #434638;border-radius:16px;background:linear-gradient(145deg,#22251c,#151713 70%);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}.hero-card:after{content:"F";position:absolute;right:-18px;bottom:-94px;font-weight:900;font-size:330px;line-height:1;color:#c8f1690d;pointer-events:none}.status{position:relative;z-index:1;display:flex;align-items:center;gap:9px;color:var(--muted);font-size:13px}.dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 14px #c8f16988}.card-mark{position:relative;z-index:1;color:var(--lime);font-size:70px;font-weight:900;letter-spacing:-.12em}.card-caption{position:relative;z-index:1;color:var(--muted);font:12px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}.section{padding:35px 0 80px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;padding-bottom:22px;border-bottom:1px solid var(--line)}h2{font-size:clamp(32px,5vw,48px);line-height:1;margin:10px 0 0;letter-spacing:-.055em}.section-note{max-width:360px;color:var(--muted);font-size:14px;margin:0}.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-top:20px}.project{min-height:220px;border:1px solid var(--line);border-radius:12px;padding:23px;background:var(--panel);display:flex;flex-direction:column;transition:border-color .2s,transform .2s}.project:hover{border-color:#6e7953;transform:translateY(-3px)}.project-top{display:flex;justify-content:space-between;gap:15px;align-items:center}.tag{color:var(--lime);font:11px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}.project-year{color:#777b70;font-size:12px}.project h3{margin:25px 0 8px;font-size:22px;letter-spacing:-.035em}.project p{color:var(--muted);font-size:14px;margin:0;max-width:540px}.project-link{margin-top:auto;padding-top:22px;color:var(--lime);font-size:13px;font-weight:650;text-decoration:none}.empty{grid-column:1/-1;color:var(--muted);border:1px dashed var(--line);border-radius:12px;padding:28px}.about{display:grid;grid-template-columns:1fr 1fr;gap:36px;padding:30px 0 80px}.about p{margin:0;color:var(--muted);font-size:16px;max-width:560px}.social-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.social{padding:10px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);font-size:13px;transition:color .2s,border-color .2s}.social:hover{color:var(--lime);border-color:var(--lime)}footer{border-top:1px solid var(--line);padding:24px 0 32px;color:#777b70;font-size:12px;display:flex;justify-content:space-between;gap:20px}.error{display:none;color:var(--orange);font-size:13px;margin-top:12px}
+    @media(max-width:720px){.wrap{width:min(100% - 36px,var(--max))}.topbar{height:68px}nav{gap:16px;font-size:12px}.hero{padding:70px 0 60px;grid-template-columns:1fr;gap:30px}.hero-card{min-height:195px}.card-mark{font-size:58px}.hero-card:after{font-size:250px;bottom:-75px}.section{padding-bottom:60px}.section-head{align-items:flex-start;flex-direction:column}.projects{grid-template-columns:1fr}.project{min-height:205px}.about{grid-template-columns:1fr;gap:18px;padding-bottom:60px}}
+    @media(max-width:400px){.wrap{width:calc(100% - 28px)}nav{gap:11px}.brand{font-size:15px}.hero h1{font-size:56px}.intro{font-size:16px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
 </head>
 <body>
-    <main class="container">
-        <h1>
-            You're stupid if you entered this website and see this.
-        </h1>
-
-        <p>
-            Congratulations. You managed to open a website
-            that has absolutely no purpose.
-            And yet, here you are.
-        </p>
-
-        <div class="socials">
-            <a class="social-btn youtube" href="https://www.youtube.com/@faldiko" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.5 15.6V8.4L15.8 12l-6.3 3.6z"/>
-                </svg>
-                <span>YouTube</span>
-            </a>
-
-            <a class="social-btn twitch" href="https://www.twitch.tv/faldiko" target="_blank" rel="noopener noreferrer" aria-label="Twitch">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M4.3 1 1.5 4.9v14.7h4.6V23h3.5l3.4-3.4h3.7L23 13.1V1H4.3zm16.5 11.2-3 3h-4.6L9.8 18.6v-3.4H5.4V2.9h15.4v9.3zM15.6 6.4h1.8v5h-1.8v-5zm-4.8 0h1.8v5h-1.8v-5z"/>
-                </svg>
-                <span>Twitch</span>
-            </a>
-
-            <a class="social-btn telegram" href="tg://resolve?domain=xyilan" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M23.1 3.3 19.6 20c-.3 1.2-1 1.5-2 .9l-5.5-4-2.6 2.5c-.3.3-.6.6-1.2.6l.4-5.6L18.9 5.4c.4-.4-.1-.6-.7-.2L5.6 13.2l-5.4-1.7c-1.2-.4-1.2-1.2.2-1.7L21.6 1.5c1-.4 1.8.2 1.5 1.8z"/>
-                </svg>
-                <span>Telegram</span>
-            </a>
-        </div>
-
-        <div class="line"></div>
-
-        <div class="footer">
-            FALDIKO &bull; NOTHING TO SEE HERE
-        </div>
-    </main>
+  <header class="wrap topbar">
+    <a class="brand" href="#home" aria-label="Faldiko — главная">FALDIKO<span>.</span></a>
+    <nav aria-label="Основная навигация"><a href="#projects">Проекты</a><a href="#about">Обо мне</a><a href="#links">Ссылки</a></nav>
+  </header>
+  <main>
+    <section class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow">Автор · Faldiko</div>
+        <h1>Привет,<br>я <em>Faldiko.</em></h1>
+        <p class="intro">Создаю контент и проекты, которыми хочется делиться. Здесь собраны мои работы и площадки, где меня можно найти.</p>
+        <div class="actions"><a class="button primary" href="#projects">Смотреть проекты <span aria-hidden="true">↘</span></a><a class="button" href="#links">Мои ссылки</a></div>
+      </div>
+      <aside class="hero-card" aria-label="Карточка автора"><div class="status"><span class="dot" aria-hidden="true"></span> На связи в соцсетях</div><div class="card-mark" aria-hidden="true">F.</div><div class="card-caption">Создаю · публикую · экспериментирую</div></aside>
+    </section>
+    <section class="wrap section" id="projects">
+      <div class="section-head"><div><div class="section-kicker">Избранное</div><h2>Мои проекты</h2></div><p class="section-note">Список загружается из отдельного файла <code>portfolio.js</code> — добавляй проекты там.</p></div>
+      <div class="projects" id="project-list" aria-live="polite"></div><p class="error" id="load-error" role="status">Не удалось загрузить portfolio.js. Проверь, что файл лежит рядом с index.html.</p>
+    </section>
+    <section class="wrap about" id="about">
+      <div><div class="section-kicker">Коротко</div><h2>Обо мне</h2></div>
+      <p>Я Faldiko. На этой странице — мои проекты, публикации и ссылки на площадки. Здесь можно следить за новыми работами и связаться со мной через соцсети.</p>
+    </section>
+    <section class="wrap section" id="links">
+      <div class="section-head"><div><div class="section-kicker">Будем на связи</div><h2>Найти меня</h2></div><p class="section-note">Подписывайся или заглядывай на стримы.</p></div>
+      <div class="social-grid"><a class="social" href="https://www.youtube.com/@faldiko" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a class="social" href="https://www.twitch.tv/faldiko" target="_blank" rel="noopener noreferrer">Twitch ↗</a><a class="social" href="https://t.me/xyilan" target="_blank" rel="noopener noreferrer">Telegram ↗</a></div>
+    </section>
+  </main>
+  <footer class="wrap"><span>© <span id="year"></span> Faldiko</span><a class="text-link" href="#home" style="text-decoration:none">Наверх ↑</a></footer>
+  <script src="portfolio.js"></script>
+  <script>
+    (() => {
+      document.getElementById('year').textContent = new Date().getFullYear();
+      const list = document.getElementById('project-list');
+      const projects = window.FALDIKO_PORTFOLIO;
+      if (!Array.isArray(projects)) { document.getElementById('load-error').style.display = 'block'; return; }
+      if (projects.length === 0) { list.innerHTML = '<div class="empty">Пока здесь нет проектов. Добавь первый в файле <code>portfolio.js</code>.</div>'; return; }
+      for (const project of projects) {
+        if (!project || typeof project.title !== 'string') continue;
+        const article = document.createElement('article'); article.className = 'project';
+        const top = document.createElement('div'); top.className = 'project-top';
+        const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = project.category || 'Проект'; top.append(tag);
+        if (project.year) { const year = document.createElement('span'); year.className = 'project-year'; year.textContent = project.year; top.append(year); }
+        const title = document.createElement('h3'); title.textContent = project.title; article.append(top,title);
+        const desc = document.createElement('p'); desc.textContent = project.description || ''; article.append(desc);
+        if (typeof project.url === 'string' && /^https?:\/\//i.test(project.url)) { const link = document.createElement('a'); link.className = 'project-link'; link.href = project.url; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = project.linkText || 'Открыть проект ↗'; article.append(link); }
+        list.append(article);
+      }
+    })();
+  </script>
 </body>
 </html>
