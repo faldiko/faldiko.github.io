@@ -12,9 +12,47 @@
     @media(max-width:720px){.wrap{width:min(100% - 36px,var(--max))}.topbar{height:68px}nav{gap:16px;font-size:12px}.hero{padding:70px 0 60px;grid-template-columns:1fr;gap:30px}.section{padding-bottom:60px}.section-head{align-items:flex-start;flex-direction:column}.projects{grid-template-columns:1fr}.project{min-height:205px}.about{grid-template-columns:1fr;gap:18px;padding-bottom:60px}}
     @media(max-width:400px){.wrap{width:calc(100% - 28px)}nav{gap:11px}.brand{font-size:15px}.hero h1{font-size:56px}.intro{font-size:16px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
-    .lang-item{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;color:var(--text);font-weight:650}.lang-icon{display:inline-block;width:1em!important;height:1em!important;max-width:1em;max-height:1em;vertical-align:-.16em;flex:none;overflow:visible}.html-icon,.css-icon{fill:#e44d26}.css-icon{fill:#1572b6}.html-icon .cutout,.css-icon .cutout{fill:#fff}.js-icon{fill:#f7df1e}.js-icon path{fill:#202119}.csharp-icon{fill:#68217a}.csharp-icon text{fill:#fff;font:700 8px system-ui}.lua-icon circle:first-child{fill:#283e9b}.lua-icon circle:nth-child(2){fill:#e6494f}.lua-icon .lua-cutout{fill:#f4f3ec}.lua-icon .lua-dot{fill:#e6494f}</style>
+    .lang-item{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;color:var(--text);font-weight:650}.lang-icon{display:inline-block;width:1em!important;height:1em!important;max-width:1em;max-height:1em;vertical-align:-.16em;flex:none;overflow:visible}.html-icon,.css-icon{fill:#e44d26}.css-icon{fill:#1572b6}.html-icon .cutout,.css-icon .cutout{fill:#fff}.js-icon{fill:#f7df1e}.js-icon path{fill:#202119}.csharp-icon{fill:#68217a}.csharp-icon text{fill:#fff;font:700 8px system-ui}.lua-icon circle:first-child{fill:#283e9b}.lua-icon circle:nth-child(2){fill:#e6494f}.lua-icon .lua-cutout{fill:#f4f3ec}.lua-icon .lua-dot{fill:#e6494f}
+    /* Interactive atmosphere stays behind the content and never captures input. */
+    body{isolation:isolate}
+    .ambient{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 82% 5%,#292c1e 0,transparent 34%),#10110f}
+    .ambient::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(200,241,105,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(200,241,105,.025) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+    .ambient::after{content:"";position:absolute;inset:0;background:radial-gradient(200px circle at var(--pointer-x,75%) var(--pointer-y,20%),rgba(200,241,105,.045),transparent 70%);opacity:var(--pointer-opacity,0);transition:opacity .5s}
+    .ambient canvas{width:100%;height:100%;display:block}
+    .hero{position:relative;min-height:500px}
+    .hero>div{position:relative;z-index:1}
+    .hero::after{content:"";position:absolute;right:3%;top:50%;width:min(37vw,370px);aspect-ratio:1;border:1px solid rgba(200,241,105,.12);border-radius:50%;transform:translateY(-50%);box-shadow:0 0 0 36px rgba(200,241,105,.025),0 0 0 37px rgba(200,241,105,.07),0 0 0 78px rgba(200,241,105,.015),0 0 0 79px rgba(200,241,105,.045);pointer-events:none}
+    .hero-orb{position:absolute!important;z-index:0!important;right:3%;top:50%;width:min(37vw,370px);aspect-ratio:1;transform:translateY(-50%);border-radius:50%;display:grid;place-items:center;overflow:hidden;pointer-events:none;background:radial-gradient(circle at 50% 45%,rgba(200,241,105,.13),rgba(200,241,105,.025) 46%,transparent 72%)}
+    .hero-orb::before,.hero-orb::after{content:"";position:absolute;border:1px solid rgba(200,241,105,.16);border-radius:50%;inset:18%;transform:rotate(-30deg) scaleX(.48)}
+    .hero-orb::after{transform:rotate(30deg) scaleX(.48)}
+    .orb-mark{color:var(--lime);font-size:clamp(100px,17vw,185px);line-height:1;font-weight:900;letter-spacing:-.09em;transform:translateX(-.04em);opacity:.85;text-shadow:0 0 45px rgba(200,241,105,.18)}
+    .orb-dot{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 16px rgba(200,241,105,.8)}
+    .orb-dot.one{top:23%;left:29%}.orb-dot.two{bottom:27%;right:22%;width:4px;height:4px}.orb-dot.three{top:31%;right:24%;width:3px;height:3px}
+    .hero-orb{transform:translateY(-50%) translate(var(--orb-x,0px),var(--orb-y,0px));transition:transform .35s ease-out}
+    .hero-orb::before{animation:orbit-one 14s linear infinite}
+    .hero-orb::after{animation:orbit-two 19s linear infinite}
+    .orb-mark{animation:orb-breathe 4s ease-in-out infinite}
+    .orb-dot.one{top:50%;left:50%;animation:dot-one 8s linear infinite}
+    .orb-dot.two{top:50%;left:50%;bottom:auto;right:auto;animation:dot-two 11s linear infinite}
+    .orb-dot.three{top:50%;left:50%;right:auto;animation:dot-three 6s linear infinite}
+    @keyframes orbit-one{to{transform:rotate(330deg) scaleX(.48)}}
+    @keyframes orbit-two{to{transform:rotate(-330deg) scaleX(.48)}}
+    @keyframes orb-breathe{50%{opacity:1;text-shadow:0 0 65px rgba(200,241,105,.38);transform:translateX(-.04em) scale(1.04)}}
+    @keyframes dot-one{from{transform:rotate(0deg) translateX(min(15vw,150px))}to{transform:rotate(360deg) translateX(min(15vw,150px))}}
+    @keyframes dot-two{from{transform:rotate(120deg) translateX(min(11vw,110px))}to{transform:rotate(-240deg) translateX(min(11vw,110px))}}
+    @keyframes dot-three{from{transform:rotate(240deg) translateX(min(8vw,80px))}to{transform:rotate(600deg) translateX(min(8vw,80px))}}
+    @media(prefers-reduced-motion:reduce){.hero-orb::before,.hero-orb::after,.orb-mark,.orb-dot{animation:none!important}.hero-orb{transform:translateY(-50%)!important}.orb-dot.one{top:23%;left:29%}.orb-dot.two{top:auto;left:auto;bottom:27%;right:22%}.orb-dot.three{top:31%;left:auto;right:24%}}
+    @media(max-width:720px){.hero-orb{width:220px;right:0;top:32%;opacity:.18}.orb-mark{font-size:110px}}
+    .project{position:relative;overflow:hidden;background:rgba(23,25,22,.88)}
+    .project::before{content:"";position:absolute;inset:0;background:radial-gradient(280px circle at var(--card-x,50%) var(--card-y,50%),rgba(200,241,105,.10),transparent 70%);opacity:0;transition:opacity .25s;pointer-events:none}
+    .project:hover::before{opacity:1}
+    .project>*{position:relative}
+    @media(max-width:720px){.hero{min-height:0}.hero::after{width:220px;right:0;top:32%;opacity:.5}}
+    @media(prefers-reduced-motion:reduce){.ambient::after,.project::before{display:none}.ambient canvas{display:none}}
+  </style>
 </head>
 <body>
+  <div class="ambient" aria-hidden="true"><canvas id="ambient-canvas"></canvas></div>
   <header class="wrap topbar">
     <a class="brand" href="#home" aria-label="Faldiko — главная">FALDIKO<span>.</span></a>
     <nav aria-label="Основная навигация"><a href="#projects">Проекты</a><a href="#about">Обо мне</a><a href="#links">Ссылки</a></nav>
@@ -27,6 +65,7 @@
         <p class="intro">Создаю контент и проекты, которыми хочется делиться. Здесь собраны мои работы и площадки, где меня можно найти.</p>
         <div class="actions"><a class="button primary" href="#projects">Смотреть проекты <span aria-hidden="true">↘</span></a><a class="button" href="#links">Мои ссылки</a></div>
       </div>
+      <div class="hero-orb" aria-hidden="true"><span class="orb-mark">F</span><i class="orb-dot one"></i><i class="orb-dot two"></i><i class="orb-dot three"></i></div>
 </section>
     <section class="wrap section" id="projects">
       <div class="section-head"><div><div class="section-kicker">Избранное</div><h2>Мои проекты</h2></div></div>
@@ -43,6 +82,7 @@
   </main>
   <footer class="wrap"><span>© <span id="year"></span> Faldiko</span><a class="text-link" href="#home" style="text-decoration:none">Наверх ↑</a></footer>
 <script src="portfolio.js"></script>
+<script src="ambient.js" defer></script>
   <script>
     (() => {
       document.getElementById('year').textContent = new Date().getFullYear();
