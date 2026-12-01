@@ -42,13 +42,13 @@
         x += dx / distance * force; y += dy / distance * force;
       }
       p.drawX = x; p.drawY = y;
-      context.fillStyle = 'rgba(200, 241, 105, .52)';
+      context.fillStyle = 'rgba(155, 201, 203, .52)';
       context.beginPath(); context.arc(x, y, p.radius, 0, Math.PI * 2); context.fill();
       for (let j = 0; j < i; j++) {
         const other = particles[j];
         const distance = Math.hypot(x - other.drawX, y - other.drawY);
         if (distance < 135) {
-          context.strokeStyle = `rgba(200, 241, 105, ${(1 - distance / 135) * .13})`;
+          context.strokeStyle = `rgba(155, 201, 203, ${(1 - distance / 135) * .13})`;
           context.lineWidth = 1;
           context.beginPath(); context.moveTo(x, y); context.lineTo(other.drawX, other.drawY); context.stroke();
         }
@@ -56,7 +56,7 @@
       if (pointer.active) {
         const distance = Math.hypot(x - pointer.x, y - pointer.y);
         if (distance < 190) {
-          context.strokeStyle = `rgba(200, 241, 105, ${(1 - distance / 190) * .3})`;
+          context.strokeStyle = `rgba(155, 201, 203, ${(1 - distance / 190) * .3})`;
           context.beginPath(); context.moveTo(x, y); context.lineTo(pointer.x, pointer.y); context.stroke();
         }
       }
@@ -82,11 +82,6 @@
     ambient.style.setProperty('--pointer-x', `${pointer.x}px`);
     ambient.style.setProperty('--pointer-y', `${pointer.y}px`);
     ambient.style.setProperty('--pointer-opacity', '1');
-    const orb = document.querySelector('.hero-orb');
-    if (orb) {
-      orb.style.setProperty('--orb-x', `${(event.clientX / width - .5) * 24}px`);
-      orb.style.setProperty('--orb-y', `${(event.clientY / height - .5) * 24}px`);
-    }
     const card = event.target.closest('.project');
     if (card) {
       const bounds = card.getBoundingClientRect();
