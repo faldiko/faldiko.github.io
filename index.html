@@ -57,9 +57,14 @@ Console.WriteLine($<span class="value">"Выпало: {plan}"</span>);
       <div class="social-grid"><a class="social" href="https://www.youtube.com/@faldiko" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a class="social" href="https://www.twitch.tv/faldiko" target="_blank" rel="noopener noreferrer">Twitch ↗</a><a class="social" href="https://t.me/xyilan" target="_blank" rel="noopener noreferrer">Telegram ↗</a></div>
     </section>
   </main>
-  <footer class="wrap"><span>© <span id="year"></span> Faldiko</span><a class="text-link" href="#home" style="text-decoration:none">Наверх ↑</a></footer>
+  <footer class="wrap">
+    <span>© <span id="year"></span> Faldiko</span>
+    <span id="page-load-count" hidden></span>
+    <a class="text-link" href="#home" style="text-decoration:none">Наверх ↑</a>
+  </footer>
 <script src="portfolio.js"></script>
 <script src="ambient.js" defer></script>
+<script src="page-counter.js" defer></script>
   <script>
     (() => {
       document.getElementById('year').textContent = new Date().getFullYear();
